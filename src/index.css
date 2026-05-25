@@ -1,0 +1,2895 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #1f1f35;
+  --bg-tertiary: #2a2a42;
+  --bg-overlay: #141425;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --text-primary: #eceaf4;
+  --text-secondary: #a5a2b5;
+  --text-tertiary: #6e6b80;
+  --text-inverse: #1a1a2e;
+
+  --cedar-50: #f8f0ff;
+  --cedar-100: #e4d1f5;
+  --cedar-200: #c9a8e8;
+  --cedar-300: #a87ed4;
+  --cedar-400: #8b60b8;
+  --cedar-500: #6f4a99;
+  --cedar-600: #523672;
+  --cedar-700: #38244d;
+  --cedar-800: #20152e;
+
+  --river-300: #7ba3c4;
+  --river-500: #4a7a9e;
+  --river-700: #2a4d6b;
+
+  --signal-warm: #e0a670;
+  --signal-soft: #c4a888;
+  --signal-alert: #e07070;
+  --signal-quiet: #5c7a6e;
+  --cedar-green: #6ec49a;
+  --cedar-green-soft: rgba(110, 196, 154, 0.12);
+  --cedar-green-border: rgba(110, 196, 154, 0.28);
+
+  --accent-glow: rgba(111, 74, 153, 0.35);
+  --accent-gradient: linear-gradient(135deg, #6f4a99, #4a7a9e);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+  --font-cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-en-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    system-ui, sans-serif;
+  --font-en-prose: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --cedar-chat-font-size: var(--text-md);
+
+  --leading-tight: 1.4;
+  --leading-normal: 1.7;
+  --leading-relaxed: 1.85;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-en-ui), var(--font-cn);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+textarea:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cedar-app {
+  display: flex;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(111, 74, 153, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(74, 122, 158, 0.06) 0%, transparent 50%),
+    var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.cedar-mobile-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  background: rgba(10, 10, 20, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cedar-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  display: flex;
+  width: min(20rem, 85vw);
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 0;
+  max-height: 100dvh;
+  flex-shrink: 0;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--border-subtle);
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-100%);
+  transition:
+    width 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cedar-sidebar-open {
+  transform: translateX(0);
+}
+
+.cedar-sidebar-head,
+.cedar-sidebar-footer {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-color: var(--border-subtle);
+}
+
+.cedar-sidebar-head {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cedar-sidebar-footer {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cedar-mobile-title,
+.cedar-agent-row,
+.cedar-sidebar-actions,
+.cedar-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cedar-mobile-title {
+  justify-content: space-between;
+}
+
+.cedar-agent-row {
+  min-width: 0;
+}
+
+.cedar-agent-select {
+  min-width: 0;
+  flex: 1;
+}
+
+.cedar-sidebar-actions .cedar-button {
+  flex: 1;
+}
+
+.cedar-sidebar-search {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cedar-search-field {
+  position: relative;
+}
+
+.cedar-search-input {
+  min-height: 2.1rem;
+  padding-right: 2rem;
+  font-size: var(--text-xs);
+}
+
+.cedar-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: inline-flex;
+  width: 1.45rem;
+  height: 1.45rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  transform: translateY(-50%);
+}
+
+.cedar-search-clear:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.cedar-search-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.cedar-search-scope button {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  padding: 0.35rem var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.cedar-search-scope button + button {
+  border-left: 1px solid var(--border-default);
+}
+
+.cedar-search-scope button:hover,
+.cedar-search-scope button.active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.cedar-chat-list {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  gap: var(--space-1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-2);
+}
+
+.cedar-chat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+.cedar-chat-row:hover,
+.cedar-chat-row-active {
+  background: rgba(111, 74, 153, 0.08);
+  color: var(--text-primary);
+}
+
+.cedar-chat-row-active {
+  background: rgba(111, 74, 153, 0.12);
+  border-left: 3px solid var(--cedar-400);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.cedar-chat-select {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: var(--space-2);
+  text-align: left;
+}
+
+.cedar-chat-initial {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--cedar-200);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-chat-copy {
+  min-width: 0;
+}
+
+.cedar-chat-title,
+.cedar-chat-count {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cedar-chat-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cedar-chat-count {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.cedar-search-result-row .cedar-chat-select {
+  align-items: flex-start;
+}
+
+.cedar-search-result-row .cedar-chat-count {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cedar-search-empty {
+  padding: var(--space-3);
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+.cedar-delete-button,
+.cedar-icon-button,
+.cedar-tool-button {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-sm);
+}
+
+.cedar-delete-button {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-basis: 1.75rem;
+  border: 0;
+  color: var(--text-tertiary);
+  opacity: 0;
+}
+
+.cedar-chat-row:hover .cedar-delete-button {
+  opacity: 1;
+}
+
+.cedar-delete-button:hover {
+  background: rgba(224, 112, 112, 0.1);
+  color: var(--signal-alert);
+}
+
+.cedar-icon-button:hover,
+.cedar-tool-button:hover,
+.cedar-ghost-button:hover,
+.cedar-action-button:hover {
+  border-color: var(--border-strong);
+  background: rgba(111, 74, 153, 0.08);
+  color: var(--text-primary);
+}
+
+.cedar-button,
+.cedar-ghost-button,
+.cedar-action-button,
+.cedar-send-button,
+.cedar-stop-button {
+  min-height: 2.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0 var(--space-3);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-sm);
+}
+
+.cedar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.cedar-button:hover {
+  border-color: var(--cedar-500);
+  background: rgba(111, 74, 153, 0.12);
+}
+
+.cedar-button-muted {
+  color: var(--text-secondary);
+}
+
+.cedar-button-mark {
+  color: var(--cedar-200);
+  font-family: var(--font-mono);
+}
+
+.cedar-sidebar-icon {
+  display: none;
+}
+
+.cedar-local-line {
+  min-height: 1.75rem;
+  color: var(--text-tertiary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-workspace {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.cedar-topbar {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(26, 26, 46, 0.72);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  padding: 0 var(--space-4);
+}
+
+.cedar-topbar h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-base);
+  font-weight: 650;
+}
+
+.cedar-model-line {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cedar-conversation {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+.cedar-thread {
+  width: min(100%, 720px);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+.cedar-empty-state {
+  padding: var(--space-16) 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  text-align: center;
+}
+
+.cedar-empty-state::before {
+  content: "🐾";
+  display: block;
+  margin-bottom: var(--space-4);
+  font-size: 2.5rem;
+  opacity: 0.5;
+  animation: cedar-float 3s ease-in-out infinite;
+}
+
+@keyframes cedar-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cedar-inline-link {
+  border: 0;
+  background: transparent;
+  color: var(--river-300);
+  text-decoration: underline;
+}
+
+.cedar-message {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  animation: cedar-message-in 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.message-flora {
+  padding: var(--space-3) 0;
+  color: var(--text-primary);
+  font-size: var(--cedar-chat-font-size);
+  line-height: var(--leading-normal);
+}
+
+.message-cedar {
+  margin: var(--space-2) 0;
+  padding: var(--space-4) var(--space-4);
+  border-left: 2px solid var(--cedar-400);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: rgba(111, 74, 153, 0.04);
+  color: var(--text-primary);
+  font-size: var(--cedar-chat-font-size);
+  line-height: var(--leading-normal);
+}
+
+.message-meta {
+  margin-bottom: var(--space-2);
+  color: var(--text-tertiary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-message-body {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.cedar-render-fallback {
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: var(--space-2) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-overlay);
+  color: var(--text-primary);
+  padding: var(--space-3);
+  font-family: var(--font-en-prose), var(--font-cn);
+  font-size: var(--cedar-chat-font-size);
+  line-height: var(--leading-normal);
+}
+
+.cedar-thinking::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: calc(var(--space-3) + 1.4rem);
+  width: 2px;
+  height: 6px;
+  background: var(--cedar-200);
+  animation: cedar-breathing 1.5s ease-in-out infinite;
+}
+
+.cedar-streaming-text {
+  animation: cedar-stream-fade 80ms ease-out;
+}
+
+.cedar-usage-line {
+  margin-top: var(--space-2);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
+
+.cedar-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+
+.cedar-version-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-tertiary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-version-switcher .cedar-action-button {
+  min-width: 1.75rem;
+  padding-inline: var(--space-2);
+}
+
+.cedar-action-button {
+  min-height: 1.85rem;
+  padding: 0 var(--space-2);
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.cedar-edit-box {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cedar-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.cedar-voice-message {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--cedar-green-border);
+  border-radius: var(--radius-md);
+  background: var(--cedar-green-soft);
+  color: var(--text-primary);
+  padding: var(--space-3);
+  box-shadow: inset 0 1px 0 rgba(232, 230, 224, 0.03);
+}
+
+.cedar-voice-label {
+  color: var(--cedar-green);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.cedar-voice-status {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.cedar-voice-button {
+  border: 1px solid rgba(127, 154, 136, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(127, 154, 136, 0.08);
+  color: #adc4b5;
+  padding: var(--space-1) var(--space-2);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-voice-button:hover {
+  background: rgba(127, 154, 136, 0.16);
+  color: var(--text-primary);
+}
+
+.cedar-composer-shell {
+  padding: 0 var(--space-4) var(--space-6);
+  min-width: 0;
+}
+
+.cedar-composer {
+  width: min(100%, 720px);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.cedar-attachment-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.cedar-alert {
+  margin-bottom: var(--space-2);
+  white-space: pre-wrap;
+  border: 1px solid rgba(224, 112, 112, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(224, 112, 112, 0.06);
+  color: var(--signal-alert);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.cedar-input-area {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  gap: var(--space-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: rgba(31, 31, 53, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2) var(--space-3);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.cedar-input-area:focus-within {
+  border-color: var(--cedar-400);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 3px var(--accent-glow),
+    0 0 20px rgba(111, 74, 153, 0.1);
+}
+
+.cedar-chat-input {
+  min-height: 2.25rem;
+  max-height: 12rem;
+  resize: none;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: var(--space-1) var(--space-2);
+  font-size: max(16px, calc(var(--cedar-chat-font-size) * 0.94));
+  line-height: var(--leading-normal);
+  box-shadow: none;
+}
+
+.cedar-chat-input:focus {
+  box-shadow: none;
+}
+
+.cedar-send-button {
+  border-color: transparent;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  font-weight: 650;
+  transition: transform 100ms ease, box-shadow 150ms ease;
+}
+
+.cedar-send-button:hover {
+  background: linear-gradient(135deg, #7d55aa, #5588ab);
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.cedar-paw-send {
+  position: relative;
+  display: inline-flex;
+  width: 2.6rem;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  min-height: 2.6rem;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border-radius: 50%;
+  padding: 0;
+}
+
+.cedar-paw-print {
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 255, 255, 0.92);
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.cedar-paw-toe,
+.cedar-paw-pad {
+  position: absolute;
+  display: block;
+  background: currentColor;
+}
+
+.cedar-paw-toe {
+  width: 0.42rem;
+  height: 0.52rem;
+  border-radius: 52% 52% 48% 48%;
+}
+
+.cedar-paw-toe-1 {
+  top: 0.42rem;
+  left: 0.56rem;
+  transform: rotate(-12deg);
+}
+
+.cedar-paw-toe-2 {
+  top: 0.22rem;
+  left: 0.96rem;
+  transform: rotate(-5deg);
+}
+
+.cedar-paw-toe-3 {
+  top: 0.22rem;
+  right: 0.96rem;
+  transform: rotate(5deg);
+}
+
+.cedar-paw-toe-4 {
+  top: 0.42rem;
+  right: 0.56rem;
+  transform: rotate(12deg);
+}
+
+.cedar-paw-pad {
+  left: 50%;
+  bottom: 0.48rem;
+  width: 1.1rem;
+  height: 0.88rem;
+  border-radius: 54% 54% 48% 48%;
+  transform: translateX(-50%);
+}
+
+.cedar-paw-send:hover .cedar-paw-print {
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.cedar-paw-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cedar-stop-button {
+  border-color: rgba(224, 112, 112, 0.4);
+  color: var(--signal-alert);
+}
+
+.cedar-stop-button:hover {
+  background: rgba(224, 112, 112, 0.1);
+}
+
+.cedar-context {
+  display: none;
+  width: 52px;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100dvh;
+  flex: 0 0 52px;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border-left: 1px solid var(--border-subtle);
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    width 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    flex-basis 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cedar-context-open {
+  width: 320px;
+  flex-basis: 320px;
+}
+
+.cedar-context-head {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 var(--space-3);
+  color: var(--text-secondary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-sm);
+}
+
+.cedar-context:not(.cedar-context-open) .cedar-context-head {
+  justify-content: center;
+  padding: 0;
+}
+
+.cedar-context:not(.cedar-context-open) .cedar-context-head span {
+  writing-mode: vertical-rl;
+}
+
+.cedar-context:not(.cedar-context-open) .cedar-context-head button,
+.cedar-context:not(.cedar-context-open) .cedar-context-body {
+  display: none;
+}
+
+.cedar-context-body {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4);
+}
+
+.cedar-context-body section {
+  min-width: 0;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-3);
+}
+
+.cedar-context-label {
+  margin-bottom: var(--space-1);
+  color: var(--river-300);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+}
+
+.cedar-context-value {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+}
+
+.cedar-context-pin-status {
+  margin-left: 8px;
+  color: #60a5fa;
+  font-size: var(--text-xs);
+}
+
+.cedar-context-summary {
+  margin: 0 0 var(--space-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: rgba(30, 34, 48, 0.5);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.cedar-context-summary summary {
+  cursor: pointer;
+  padding: 6px 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cedar-context-summary p {
+  margin: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 0 8px 8px;
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+}
+
+.cedar-context-model-controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cedar-context-model-controls label {
+  display: block;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.cedar-context-model-controls span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cedar-context-model-controls .select {
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-size: var(--text-xs);
+}
+
+.cedar-context-summary-error {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  border: 1px solid rgba(201, 112, 100, 0.42);
+  border-radius: var(--radius-sm);
+  background: rgba(201, 112, 100, 0.12);
+  padding: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+}
+
+.cedar-context-summary-error button {
+  justify-self: start;
+  border: 1px solid rgba(96, 165, 250, 0.48);
+  border-radius: var(--radius-sm);
+  background: rgba(37, 99, 235, 0.16);
+  color: #bfdbfe;
+  padding: 4px 8px;
+  font-size: var(--text-xs);
+}
+
+.cedar-context-messages {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cedar-context-msg-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  border-radius: 6px;
+  transition: background 100ms;
+  min-height: 44px;
+  padding: 4px 0;
+}
+
+.cedar-context-msg-item:hover {
+  background: rgba(111, 74, 153, 0.06);
+}
+
+.cedar-context-msg-pinned {
+  border-left: 2px solid var(--cedar-accent, #c97064);
+  padding-left: 4px;
+}
+
+.cedar-context-msg-btn {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cedar-context-msg-role {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(111, 74, 153, 0.15);
+  color: var(--cedar-300);
+}
+
+.cedar-context-msg-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: calc(100% - 50px);
+}
+
+.cedar-context-pin-btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 17, 21, 0.5);
+  cursor: pointer;
+  border-radius: 5px;
+  opacity: 1;
+  touch-action: manipulation;
+  transition:
+    border-color 100ms,
+    background 100ms,
+    box-shadow 100ms;
+}
+
+.cedar-context-pin-btn:hover:not(:disabled) {
+  border-color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.cedar-context-pin-btn-checked {
+  border-color: #2563eb;
+  background: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.cedar-context-pin-mark {
+  width: 12px;
+  height: 7px;
+  border-right: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.cedar-context-pin-btn-checked .cedar-context-pin-mark {
+  border-color: #fff;
+}
+
+
+.cedar-context-pin-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.cedar-chat-list,
+.cedar-conversation,
+.cedar-context-body,
+.cedar-context-summary p,
+.cedar-context-messages,
+.cedar-render-fallback,
+.cedar-app .overflow-y-auto,
+.cedar-app .overflow-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.cedar-app,
+.cedar-workspace,
+.cedar-topbar,
+.cedar-conversation,
+.cedar-thread,
+.cedar-message,
+.cedar-message-body,
+.markdown-body {
+  overflow-wrap: anywhere;
+}
+
+.cedar-drop-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 37, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cedar-drop-card {
+  border: 1px dashed var(--cedar-300);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.input,
+.select {
+  width: 100%;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.input:focus,
+.select:focus {
+  border-color: var(--cedar-400);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.cedar-preference-segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.cedar-preference-segmented button {
+  min-width: 0;
+  min-height: 2.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.cedar-preference-segmented button + button {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.cedar-preference-segmented button.active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+/* ============================================================
+   Settings Drawer — 暗色毛玻璃风格
+   ============================================================ */
+
+.cedar-settings-backdrop {
+  background: rgba(10, 10, 20, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.cedar-settings-drawer {
+  background: var(--bg-primary);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+}
+
+.cedar-settings-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(31, 31, 53, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cedar-settings-tab {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.cedar-settings-tab:hover {
+  color: var(--text-primary);
+  background: rgba(111, 74, 153, 0.06);
+}
+
+.cedar-settings-tab-active {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cedar-settings-close {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.cedar-settings-close:hover {
+  border-color: var(--border-strong);
+  background: rgba(111, 74, 153, 0.08);
+  color: var(--text-primary);
+}
+
+.cedar-settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 35vh;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(20, 20, 37, 0.4);
+}
+
+@media (min-width: 640px) {
+  .cedar-settings-sidebar {
+    width: 15rem;
+    max-height: none;
+    flex-shrink: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+.cedar-settings-list-item {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.cedar-settings-list-item:hover {
+  background: rgba(111, 74, 153, 0.06);
+  color: var(--text-primary);
+}
+
+.cedar-settings-list-item-active {
+  background: rgba(111, 74, 153, 0.1);
+  color: var(--text-primary);
+  border-left: 3px solid var(--cedar-400);
+}
+
+.cedar-settings-add-btn {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--cedar-200);
+  font-size: var(--text-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.cedar-settings-add-btn:hover {
+  background: rgba(111, 74, 153, 0.08);
+}
+
+.cedar-settings-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .cedar-settings-content {
+    padding: var(--space-6);
+  }
+}
+
+/* ============================================================
+   护眼模式 — 暖色低蓝光，长时间阅读不易疲劳
+   ============================================================ */
+
+.cedar-display-eyecare {
+  --bg-primary: #1c2016;
+  --bg-secondary: #232b1c;
+  --bg-tertiary: #2d3623;
+  --bg-overlay: #171d12;
+
+  --border-subtle: rgba(180, 200, 140, 0.08);
+  --border-default: rgba(180, 200, 140, 0.12);
+  --border-strong: rgba(180, 200, 140, 0.18);
+
+  --text-primary: #e4e0d4;
+  --text-secondary: #b5b0a0;
+  --text-tertiary: #7a7668;
+  --text-inverse: #1c2016;
+
+  --cedar-50: #f4f0e0;
+  --cedar-100: #d4cca8;
+  --cedar-200: #b8b080;
+  --cedar-300: #96905c;
+  --cedar-400: #7a7540;
+  --cedar-500: #5c5830;
+  --cedar-600: #3e3b20;
+  --cedar-700: #2a2818;
+  --cedar-800: #1a1810;
+
+  --river-300: #8ab07a;
+  --river-500: #5a8050;
+  --river-700: #344830;
+
+  --signal-warm: #c8a860;
+  --signal-alert: #c07050;
+  --cedar-green: #7aaa6a;
+  --cedar-green-soft: rgba(122, 170, 106, 0.1);
+  --cedar-green-border: rgba(122, 170, 106, 0.24);
+
+  --accent-glow: rgba(122, 170, 106, 0.2);
+  --accent-gradient: linear-gradient(135deg, #5a8050, #7a7540);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.28);
+
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(90, 128, 80, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(122, 117, 64, 0.04) 0%, transparent 50%),
+    var(--bg-primary);
+}
+
+.cedar-display-eyecare .cedar-sidebar {
+  background: rgba(28, 32, 22, 0.9);
+  backdrop-filter: blur(16px) saturate(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+}
+
+.cedar-display-eyecare .cedar-topbar {
+  background: rgba(28, 32, 22, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cedar-display-eyecare .cedar-input-area {
+  background: rgba(35, 43, 28, 0.85);
+}
+
+.cedar-display-eyecare .cedar-input-area:focus-within {
+  border-color: var(--river-300);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 3px rgba(122, 170, 106, 0.15);
+}
+
+.cedar-display-eyecare .cedar-send-button {
+  background: var(--accent-gradient);
+}
+
+.cedar-display-eyecare .cedar-send-button:hover {
+  background: linear-gradient(135deg, #6a9060, #8a8550);
+  box-shadow: 0 4px 12px rgba(90, 128, 80, 0.25);
+}
+
+.cedar-display-eyecare .message-cedar {
+  border-left-color: var(--river-300);
+  background: rgba(90, 128, 80, 0.04);
+}
+
+.cedar-display-eyecare .cedar-chat-row-active {
+  background: rgba(90, 128, 80, 0.1);
+  border-left-color: var(--river-300);
+}
+
+.cedar-display-eyecare .cedar-context {
+  background: rgba(28, 32, 22, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cedar-display-eyecare .markdown-body code {
+  background: rgba(90, 128, 80, 0.12);
+  color: var(--cedar-100);
+}
+
+.cedar-display-eyecare .cedar-empty-state::before {
+  content: "🌿";
+}
+
+.cedar-display-eyecare ::-webkit-scrollbar-thumb {
+  background: rgba(122, 170, 106, 0.18);
+}
+
+.cedar-display-eyecare ::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 170, 106, 0.3);
+}
+
+/* ─── 樱花 Pink Theme ─── */
+
+.cedar-display-pink {
+  --bg-primary: #1e1520;
+  --bg-secondary: #251a28;
+  --bg-tertiary: #2f2233;
+  --bg-overlay: #180f1a;
+
+  --border-subtle: rgba(255, 180, 200, 0.08);
+  --border-default: rgba(255, 180, 200, 0.12);
+  --border-strong: rgba(255, 180, 200, 0.2);
+
+  --text-primary: #f4e8f0;
+  --text-secondary: #c4a8b8;
+  --text-tertiary: #8a6878;
+  --text-inverse: #1e1520;
+
+  --cedar-50: #fff0f5;
+  --cedar-100: #ffd6e7;
+  --cedar-200: #ffadd2;
+  --cedar-300: #ff85b8;
+  --cedar-400: #e8609a;
+  --cedar-500: #c44882;
+  --cedar-600: #943662;
+  --cedar-700: #622444;
+  --cedar-800: #381428;
+
+  --river-300: #f0a0c0;
+  --river-500: #c87090;
+  --river-700: #784058;
+
+  --signal-warm: #f0b888;
+  --signal-soft: #d4a8a0;
+  --signal-alert: #e07070;
+  --signal-quiet: #7a5c6e;
+  --cedar-green: #e87aab;
+  --cedar-green-soft: rgba(232, 122, 171, 0.1);
+  --cedar-green-border: rgba(232, 122, 171, 0.24);
+
+  --accent-glow: rgba(232, 96, 154, 0.3);
+  --accent-gradient: linear-gradient(135deg, #e8609a, #c870a0);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(30, 0, 20, 0.3);
+  --shadow-lg: 0 12px 40px rgba(30, 0, 20, 0.4);
+
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(232, 96, 154, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 85%, rgba(200, 112, 160, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 150, 200, 0.02) 0%, transparent 70%),
+    var(--bg-primary);
+}
+
+.cedar-display-pink .cedar-sidebar {
+  background: rgba(30, 21, 32, 0.88);
+  backdrop-filter: blur(20px) saturate(1.1);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+}
+
+.cedar-display-pink .cedar-topbar {
+  background: rgba(30, 21, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cedar-display-pink .cedar-input-area {
+  background: rgba(37, 26, 40, 0.88);
+}
+
+.cedar-display-pink .cedar-input-area:focus-within {
+  border-color: var(--cedar-300);
+  box-shadow:
+    var(--shadow-md),
+    0 0 0 3px rgba(255, 133, 184, 0.15);
+}
+
+.cedar-display-pink .cedar-send-button {
+  background: var(--accent-gradient);
+}
+
+.cedar-display-pink .cedar-send-button:hover {
+  background: linear-gradient(135deg, #f070aa, #d880b0);
+  box-shadow: 0 4px 16px rgba(232, 96, 154, 0.35);
+}
+
+.cedar-display-pink .message-cedar {
+  border-left-color: var(--cedar-300);
+  background: rgba(232, 96, 154, 0.03);
+}
+
+.cedar-display-pink .cedar-chat-row-active {
+  background: rgba(232, 96, 154, 0.08);
+  border-left-color: var(--cedar-300);
+}
+
+.cedar-display-pink .cedar-context {
+  background: rgba(30, 21, 32, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cedar-display-pink .markdown-body code {
+  background: rgba(232, 96, 154, 0.1);
+  color: var(--cedar-100);
+}
+
+.cedar-display-pink .cedar-empty-state::before {
+  content: "🌸";
+}
+
+.cedar-display-pink ::-webkit-scrollbar-thumb {
+  background: rgba(232, 122, 171, 0.18);
+}
+
+.cedar-display-pink ::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 122, 171, 0.32);
+}
+
+.cedar-display-wechat {
+  --bg-primary: #ededed;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f7f7f7;
+  --bg-overlay: #ffffff;
+
+  --border-subtle: #dedede;
+  --border-default: #d4d4d4;
+  --border-strong: #b8b8b8;
+
+  --text-primary: #111111;
+  --text-secondary: #4f4f4f;
+  --text-tertiary: #8a8a8a;
+  --text-inverse: #ffffff;
+
+  --cedar-green: #07c160;
+  --cedar-green-soft: rgba(7, 193, 96, 0.12);
+  --cedar-green-border: rgba(7, 193, 96, 0.28);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+  background: #ededed;
+}
+
+.cedar-display-wechat .cedar-sidebar {
+  background: #f7f7f7;
+}
+
+.cedar-display-wechat .cedar-sidebar-head,
+.cedar-display-wechat .cedar-sidebar-footer,
+.cedar-display-wechat .cedar-topbar,
+.cedar-display-wechat .cedar-context-head {
+  background: #f7f7f7;
+}
+
+.cedar-display-wechat .cedar-chat-row:hover,
+.cedar-display-wechat .cedar-chat-row-active,
+.cedar-display-wechat .cedar-search-scope button.active,
+.cedar-display-wechat .cedar-preference-segmented button.active {
+  background: #e7e7e7;
+}
+
+.cedar-display-wechat .cedar-button:hover,
+.cedar-display-wechat .cedar-icon-button:hover,
+.cedar-display-wechat .cedar-tool-button:hover,
+.cedar-display-wechat .cedar-ghost-button:hover,
+.cedar-display-wechat .cedar-action-button:hover {
+  border-color: #c8c8c8;
+  background: #e9e9e9;
+  color: #111111;
+}
+
+.cedar-display-wechat .cedar-topbar {
+  min-height: 3rem;
+  color: #111111;
+}
+
+.cedar-display-wechat .cedar-topbar h1 {
+  color: #111111;
+}
+
+.cedar-display-wechat .cedar-model-line {
+  color: #6f6f6f;
+}
+
+.cedar-mode-toggle {
+  min-width: 3.2rem;
+}
+
+.cedar-display-wechat .cedar-conversation {
+  background: #ededed;
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+
+.cedar-display-wechat .cedar-thread {
+  width: min(100%, 860px);
+}
+
+.cedar-display-wechat .cedar-empty-state {
+  color: #8a8a8a;
+}
+
+.cedar-display-wechat .cedar-message {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+  padding: 0;
+}
+
+.cedar-display-wechat .message-flora {
+  align-items: flex-end;
+  color: #111111;
+}
+
+.cedar-display-wechat .message-cedar {
+  align-items: flex-start;
+  border-left: 0;
+  color: #111111;
+}
+
+.cedar-display-wechat .message-meta {
+  max-width: min(76%, 620px);
+  margin: 0 0 4px;
+  padding: 0 4px;
+  color: #8a8a8a;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.cedar-display-wechat .message-flora .message-meta {
+  text-align: right;
+}
+
+.cedar-display-wechat .cedar-message-body {
+  position: relative;
+  max-width: min(76%, 620px);
+  overflow: visible;
+  border-radius: 6px;
+  color: #111111;
+  padding: 9px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cedar-display-wechat .message-flora .cedar-message-body {
+  background: #95ec69;
+}
+
+.cedar-display-wechat .message-cedar .cedar-message-body {
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+}
+
+.cedar-display-wechat .message-flora .cedar-message-body::after,
+.cedar-display-wechat .message-cedar .cedar-message-body::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.cedar-display-wechat .message-flora .cedar-message-body::after {
+  right: -5px;
+  border-left: 5px solid #95ec69;
+}
+
+.cedar-display-wechat .message-cedar .cedar-message-body::after {
+  left: -5px;
+  border-right: 5px solid #ffffff;
+}
+
+.cedar-display-wechat .cedar-thinking::before {
+  display: none;
+}
+
+.cedar-display-wechat .markdown-body {
+  color: #111111;
+  font-family: var(--font-en-ui), var(--font-cn);
+  font-size: inherit;
+  line-height: 1.55;
+}
+
+.cedar-display-wechat .markdown-body p {
+  margin: 0.1rem 0;
+}
+
+.cedar-display-wechat .markdown-body h1,
+.cedar-display-wechat .markdown-body h2,
+.cedar-display-wechat .markdown-body h3 {
+  color: #111111;
+}
+
+.cedar-display-wechat .markdown-body code {
+  background: rgba(0, 0, 0, 0.06);
+  color: #14532d;
+}
+
+.cedar-display-wechat .markdown-body pre,
+.cedar-display-wechat .cedar-code-block {
+  border-color: #d8d8d8;
+  background: #f6f6f6;
+  color: #111111;
+}
+
+.cedar-display-wechat .cedar-usage-line {
+  color: #8a8a8a;
+}
+
+.cedar-display-wechat .cedar-message-actions {
+  max-width: min(76%, 620px);
+  margin-top: 6px;
+}
+
+.cedar-display-wechat .message-flora .cedar-message-actions {
+  justify-content: flex-end;
+}
+
+.cedar-display-wechat .cedar-action-button {
+  min-height: 1.75rem;
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.62);
+  color: #6f6f6f;
+}
+
+.cedar-display-wechat .cedar-composer-shell {
+  border-top: 1px solid #d8d8d8;
+  background: #f7f7f7;
+  padding: 10px var(--space-4) max(10px, env(safe-area-inset-bottom));
+}
+
+.cedar-display-wechat .cedar-composer {
+  width: min(100%, 860px);
+}
+
+.cedar-display-wechat .cedar-input-area {
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.cedar-display-wechat .cedar-input-area:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.cedar-display-wechat .cedar-chat-input {
+  min-height: 2.5rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #111111;
+  padding: 8px 10px;
+  line-height: 1.45;
+}
+
+.cedar-display-wechat .cedar-tool-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-basis: 2.5rem;
+  border-color: #d8d8d8;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #4f4f4f;
+}
+
+.cedar-display-wechat .cedar-paw-send {
+  width: auto;
+  min-width: 3.6rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: 4px;
+  background: #07c160;
+  color: #ffffff;
+  padding: 0 12px;
+}
+
+.cedar-display-wechat .cedar-paw-send:hover {
+  background: #06ad56;
+}
+
+.cedar-display-wechat .cedar-paw-print {
+  display: none;
+}
+
+.cedar-display-wechat .cedar-paw-text {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+  font-size: 0;
+}
+
+.cedar-display-wechat .cedar-paw-text::after {
+  content: "发送";
+  font-size: var(--text-sm);
+}
+
+.cedar-display-wechat .cedar-stop-button {
+  min-height: 2.5rem;
+  border-color: #e0a39b;
+  border-radius: 4px;
+  background: #fff4f3;
+}
+
+.markdown-body {
+  color: var(--text-primary);
+  font-family: var(--font-en-prose), var(--font-cn);
+  font-size: var(--cedar-chat-font-size);
+  line-height: var(--leading-normal);
+}
+
+.markdown-body p {
+  margin: var(--space-1) 0;
+  white-space: pre-wrap;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--cedar-50);
+  font-family: var(--font-en-ui), var(--font-cn);
+  font-weight: 650;
+  line-height: var(--leading-tight);
+}
+
+.markdown-body h1 {
+  font-size: calc(var(--cedar-chat-font-size) * 1.22);
+}
+
+.markdown-body h2 {
+  font-size: var(--cedar-chat-font-size);
+}
+
+.markdown-body h3 {
+  font-size: calc(var(--cedar-chat-font-size) * 0.9);
+}
+
+.markdown-body ul {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-6);
+}
+
+.markdown-body li {
+  margin: var(--space-1) 0;
+}
+
+.markdown-body pre {
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-overlay);
+  color: var(--text-primary);
+  padding: var(--space-3);
+}
+
+.markdown-body code {
+  border-radius: var(--radius-sm);
+  background: rgba(111, 74, 153, 0.12);
+  color: var(--cedar-100);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.12rem 0.35rem;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.cedar-app .bg-white,
+.cedar-app .bg-neutral-50 {
+  background-color: var(--bg-secondary);
+}
+
+.cedar-app .bg-neutral-100,
+.cedar-app .hover\:bg-neutral-100:hover,
+.cedar-app .hover\:bg-neutral-50:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.cedar-app .text-neutral-900,
+.cedar-app .text-neutral-700 {
+  color: var(--text-primary);
+}
+
+.cedar-app .text-neutral-500,
+.cedar-app .text-neutral-400 {
+  color: var(--text-tertiary);
+}
+
+.cedar-app .border-neutral-200,
+.cedar-app .border-neutral-100,
+.cedar-app .border-neutral-300 {
+  border-color: var(--border-subtle);
+}
+
+.cedar-app .shadow-xl {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+   Custom Scrollbars
+   ============================================================ */
+
+.cedar-app ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cedar-app ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cedar-app ::-webkit-scrollbar-thumb {
+  background: rgba(111, 74, 153, 0.2);
+  border-radius: var(--radius-full);
+}
+
+.cedar-app ::-webkit-scrollbar-thumb:hover {
+  background: rgba(111, 74, 153, 0.35);
+}
+
+.cedar-app {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(111, 74, 153, 0.2) transparent;
+}
+
+@keyframes cedar-breathing {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes cedar-stream-fade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cedar-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .cedar-mobile-shade,
+  .cedar-mobile-title,
+  .cedar-mobile-menu {
+    display: none;
+  }
+
+  .cedar-sidebar {
+    position: static;
+    z-index: auto;
+    width: 240px;
+    height: auto;
+    max-width: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .cedar-sidebar-collapsed {
+    width: 60px;
+  }
+
+  .cedar-sidebar-collapsed .cedar-sidebar-label,
+  .cedar-sidebar-collapsed .cedar-agent-select,
+  .cedar-sidebar-collapsed .cedar-sidebar-search,
+  .cedar-sidebar-collapsed .cedar-chat-copy,
+  .cedar-sidebar-collapsed .cedar-delete-button,
+  .cedar-sidebar-collapsed .cedar-collapse-button {
+    display: none;
+  }
+
+  .cedar-sidebar-collapsed .cedar-sidebar-icon,
+  .cedar-sidebar-collapsed .cedar-chat-initial {
+    display: inline-flex;
+  }
+
+  .cedar-sidebar-collapsed .cedar-sidebar-head,
+  .cedar-sidebar-collapsed .cedar-sidebar-footer {
+    padding: var(--space-2);
+  }
+
+  .cedar-sidebar-collapsed .cedar-agent-row,
+  .cedar-sidebar-collapsed .cedar-sidebar-actions,
+  .cedar-sidebar-collapsed .cedar-button {
+    justify-content: center;
+  }
+
+  .cedar-sidebar-collapsed .cedar-chat-select {
+    justify-content: center;
+    padding: var(--space-1);
+  }
+
+  .cedar-context {
+    display: flex;
+  }
+
+  .cedar-message-actions {
+    opacity: 0;
+  }
+
+  .cedar-message:hover .cedar-message-actions {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .cedar-app {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .cedar-sidebar {
+    width: min(20rem, 88vw);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .cedar-sidebar-head,
+  .cedar-sidebar-footer {
+    flex: 0 0 auto;
+  }
+
+  .cedar-chat-list {
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  }
+
+  .cedar-topbar {
+    padding: 0 var(--space-3);
+  }
+
+  .cedar-topbar h1 {
+    display: none;
+  }
+
+  .cedar-model-line {
+    font-size: var(--text-xs);
+  }
+
+  .cedar-context {
+    position: fixed;
+    inset: 0 0 0 auto;
+    z-index: 45;
+    display: flex;
+    width: min(320px, 88vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateX(100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cedar-context-open {
+    transform: translateX(0);
+  }
+
+  .cedar-context:not(.cedar-context-open) {
+    pointer-events: none;
+  }
+
+  .cedar-context:not(.cedar-context-open) .cedar-context-head,
+  .cedar-context:not(.cedar-context-open) .cedar-context-body {
+    display: none;
+  }
+
+  .cedar-context-body {
+    padding: var(--space-3);
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+
+  .cedar-context-body section:last-child {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .cedar-context-messages {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .cedar-context-msg-item {
+    min-height: 48px;
+  }
+
+  .cedar-context-msg-btn {
+    min-height: 44px;
+    padding: 8px 6px;
+  }
+
+  .cedar-context-pin-btn {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .cedar-conversation {
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
+
+  .cedar-composer-shell {
+    padding: 0 var(--space-3) var(--space-4);
+  }
+
+  .cedar-input-area {
+    padding: var(--space-2);
+  }
+
+  .cedar-render-fallback,
+  .markdown-body pre,
+  .markdown-body pre code,
+  .cedar-code-block pre,
+  .cedar-code-block pre code,
+  .cedar-artifact-code,
+  .cedar-artifact-code code,
+  .cedar-fullscreen pre {
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .cedar-send-button,
+  .cedar-stop-button {
+    padding: 0 var(--space-2);
+  }
+
+  .message-flora,
+  .message-cedar,
+  .markdown-body {
+    font-size: var(--cedar-chat-font-size);
+  }
+
+  .input,
+  .select {
+    font-size: 16px;
+  }
+
+  .cedar-chat-input {
+    font-size: max(16px, calc(var(--cedar-chat-font-size) * 0.94));
+  }
+}
+
+/*
+ * cedar-chat-upgrade-styles.css
+ *
+ * 把这些样式追加到你项目的 src/index.css 文件末尾
+ */
+
+/* ============================================================
+   Markdown 增强样式
+   ============================================================ */
+
+.markdown-body strong {
+  color: var(--cedar-50);
+  font-weight: 700;
+}
+
+.markdown-body em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.markdown-body del {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.markdown-body a {
+  color: var(--river-300);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-body a:hover {
+  color: var(--cedar-100);
+}
+
+.markdown-body ol {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-6);
+  list-style-type: decimal;
+}
+
+.markdown-body blockquote {
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--cedar-500);
+  background: rgba(138, 74, 89, 0.06);
+  color: var(--text-secondary);
+}
+
+.markdown-body blockquote p {
+  margin: var(--space-1) 0;
+}
+
+.markdown-body hr {
+  margin: var(--space-4) 0;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   代码块 + 复制按钮
+   ============================================================ */
+
+.cedar-code-block {
+  position: relative;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-overlay);
+  overflow: hidden;
+}
+
+.cedar-code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+.cedar-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.cedar-code-lang {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: lowercase;
+}
+
+.cedar-copy-button {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 2px var(--space-2);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.cedar-copy-button:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Artifact 预览容器（HTML/React/Mermaid/SVG）
+   ============================================================ */
+
+.cedar-artifact-container {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cedar-artifact-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.cedar-artifact-tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: var(--space-2);
+}
+
+.cedar-artifact-tab {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  padding: 2px var(--space-2);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all 100ms ease;
+}
+
+.cedar-artifact-tab:hover {
+  color: var(--text-secondary);
+}
+
+.cedar-artifact-tab.active {
+  border-color: var(--border-default);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.cedar-artifact-frame {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  max-height: 500px;
+  border: 0;
+  background: #ffffff;
+  resize: vertical;
+  overflow: auto;
+}
+
+.cedar-artifact-code {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  background: var(--bg-overlay);
+  max-height: 400px;
+}
+
+.cedar-artifact-code code {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+.cedar-mermaid {
+  padding: var(--space-4);
+  background: var(--bg-overlay);
+  text-align: center;
+  min-height: 100px;
+}
+
+.cedar-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cedar-svg-preview {
+  padding: var(--space-4);
+  background: var(--bg-overlay);
+  text-align: center;
+}
+
+.cedar-svg-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   Word 文档翻译组件
+   ============================================================ */
+
+.cedar-docx-translator {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.cedar-docx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+}
+
+.cedar-docx-title {
+  color: var(--text-primary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.cedar-docx-body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.cedar-docx-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cedar-docx-label {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.cedar-docx-filename {
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cedar-docx-progress {
+  color: var(--cedar-green);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ============================================================
+   代码块 + 复制按钮
+   ============================================================ */
+
+.cedar-code-block {
+  position: relative;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-overlay);
+  overflow: hidden;
+}
+
+.cedar-code-block pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+.cedar-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.cedar-code-lang {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: lowercase;
+}
+
+.cedar-copy-button {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 2px var(--space-2);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.cedar-copy-button:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   Artifact 预览容器（HTML/React/Mermaid/SVG）
+   ============================================================ */
+
+.cedar-artifact-container {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cedar-artifact-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.cedar-artifact-tabs {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: var(--space-2);
+}
+
+.cedar-artifact-tab {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-tertiary);
+  padding: 2px var(--space-2);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: all 100ms ease;
+}
+
+.cedar-artifact-tab:hover {
+  color: var(--text-secondary);
+}
+
+.cedar-artifact-tab.active {
+  border-color: var(--border-default);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.cedar-artifact-frame {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  max-height: 500px;
+  border: 0;
+  background: #ffffff;
+  resize: vertical;
+  overflow: auto;
+}
+
+.cedar-artifact-code {
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  background: var(--bg-overlay);
+  max-height: 400px;
+}
+
+.cedar-artifact-code code {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0;
+}
+
+.cedar-mermaid {
+  padding: var(--space-4);
+  background: var(--bg-overlay);
+  text-align: center;
+  min-height: 100px;
+}
+
+.cedar-mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.cedar-svg-preview {
+  padding: var(--space-4);
+  background: var(--bg-overlay);
+  text-align: center;
+}
+
+.cedar-svg-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   Markdown 增强样式
+   ============================================================ */
+
+.markdown-body strong {
+  color: var(--cedar-50);
+  font-weight: 700;
+}
+
+.markdown-body em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.markdown-body del {
+  text-decoration: line-through;
+  color: var(--text-tertiary);
+}
+
+.markdown-body a {
+  color: var(--river-300);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown-body a:hover {
+  color: var(--cedar-100);
+}
+
+.markdown-body ol {
+  margin: var(--space-3) 0;
+  padding-left: var(--space-6);
+  list-style-type: decimal;
+}
+
+.markdown-body blockquote {
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid var(--cedar-500);
+  background: rgba(138, 74, 89, 0.06);
+  color: var(--text-secondary);
+}
+
+.markdown-body blockquote p {
+  margin: var(--space-1) 0;
+}
+
+.markdown-body hr {
+  margin: var(--space-4) 0;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ============================================================
+   Word 文档翻译组件
+   ============================================================ */
+
+.cedar-docx-translator {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.cedar-docx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+}
+
+.cedar-docx-title {
+  color: var(--text-primary);
+  font-family: var(--font-en-ui);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.cedar-docx-body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.cedar-docx-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cedar-docx-label {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.cedar-docx-filename {
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cedar-docx-progress {
+  color: var(--cedar-green);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ============================================================
+   全屏模式
+   ============================================================ */
+
+.cedar-fullscreen {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.cedar-fullscreen .cedar-artifact-frame {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  height: 100%;
+}
+
+.cedar-fullscreen pre {
+  flex: 1;
+  max-height: none;
+  overflow: auto;
+}
+
+.cedar-fullscreen .cedar-artifact-code {
+  flex: 1;
+  max-height: none;
+}
+
+.cedar-fullscreen .cedar-mermaid {
+  flex: 1;
+  overflow: auto;
+}
+
+.cedar-fullscreen .cedar-svg-preview {
+  flex: 1;
+  overflow: auto;
+}
+
+@media (max-width: 767px) {
+  .cedar-render-fallback,
+  .markdown-body pre,
+  .markdown-body pre code,
+  .cedar-code-block pre,
+  .cedar-code-block pre code,
+  .cedar-artifact-code,
+  .cedar-artifact-code code,
+  .cedar-fullscreen pre {
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
